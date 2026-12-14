@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blender Academy 3D | Plataforma Educativa de Modelado</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR DE NAVEGACIÓN -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#sec-inicio" class="logo">
+        <span class="logo-icon">◆</span>
+        <div class="logo-text">
+          <strong>Blender Academy 3D</strong>
+          <small>Dibujo Técnico · 3ro Bachillerato</small>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#sec-intro">Fundamentos</a>
+        <a href="#sec-ejes">Ejes y Objetos</a>
+        <a href="#sec-malla">Modos y Malla</a>
+        <a href="#sec-tutorial">Tutorial</a>
+        <a href="#sec-actividad" class="pill-link">Simulador 3D</a>
+        <a href="#sec-evaluacion" class="pill-link">Evaluación</a>
+        <button id="themeBtn" class="theme-switch" title="Cambiar tema">🌙</button>
+      </nav>
+    </div>
+    <!-- Barra de progreso de lectura -->
+    <div class="reading-progress"><div id="readingBar"></div></div>
+  </header>
+
+  <!-- 1. INICIO: BANNER Y PRESENTACIÓN -->
+  <section id="sec-inicio" class="hero-banner">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="tag-badge">PLATAFORMA INTERACTIVA DE APRENDIZAJE 3D</span>
+        <h1>Aprende, practica y domina los fundamentos de <span>Blender</span></h1>
+        <p>
+          Guía visual diseñada para principiantes en modelado tridimensional. Explora la interfaz, comprende el espacio cartesiano X-Y-Z, experimenta en nuestro laboratorio interactivo y pon a prueba tus conocimientos.
+        </p>
+        <div class="hero-buttons">
+          <a href="#sec-intro" class="btn btn-primary">1. Comenzar a Aprender</a>
+          <a href="#sec-actividad" class="btn btn-outline">2. Abrir Simulador 3D</a>
+          <a href="#sec-evaluacion" class="btn btn-soft">3. Realizar Evaluación</a>
+        </div>
+      </div>
+
+      <!-- Tarjeta visual con las 3 etapas obligatorias -->
+      <div class="hero-stages">
+        <div class="stage-item">
+          <div class="stage-num">01</div>
+          <div>
+            <h3>Aprender</h3>
+            <p>Teoría ilustrada, interfaz, ejes cartesianos, primitivas y tutorial paso a paso.</p>
+          </div>
+        </div>
+        <div class="stage-item">
+          <div class="stage-num">02</div>
+          <div>
+            <h3>Practicar</h3>
+            <p>Simulador interactivo en tiempo real de transformaciones, primitivas y ejes 3D.</p>
+          </div>
+        </div>
+        <div class="stage-item">
+          <div class="stage-num">03</div>
+          <div>
+            <h3>Evaluar</h3>
+            <p>Cuestionario de 10 preguntas con calificación automática sobre 10 puntos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÍNDICE RÁPIDO DE LAS 14 SECCIONES -->
+  <div class="quick-index">
+    <div class="container index-scroll">
+      <a href="#sec-inicio">1. Inicio</a>
+      <a href="#sec-intro">2. Introducción</a>
+      <a href="#sec-interfaz">3. Interfaz</a>
+      <a href="#sec-navegacion">4. Navegación</a>
+      <a href="#sec-ejes">5. Ejes X/Y/Z</a>
+      <a href="#sec-objetos">6. Objetos 3D</a>
+      <a href="#sec-transformaciones">7. Transformaciones</a>
+      <a href="#sec-modos">8. Modos</a>
+      <a href="#sec-malla">9. Malla</a>
+      <a href="#sec-atajos">10. Atajos</a>
+      <a href="#sec-tutorial">11. Primer Modelado</a>
+      <a href="#sec-actividad">12. Actividad</a>
+      <a href="#sec-evaluacion">13. Evaluación</a>
+      <a href="#sec-creditos">14. Créditos</a>
+    </div>
+  </div>
+
+  <main class="container main-wrapper">
+
+    <!-- 2. INTRODUCCIÓN A BLENDER -->
+    <section id="sec-intro" class="section-card">
+      <div class="section-head">
+        <span class="sec-number">02</span>
+        <div>
+          <h2>Introducción a Blender</h2>
+          <p class="sec-sub">Definición, características clave, importancia y aplicaciones profesionales</p>
+        </div>
+      </div>
+
+      <p class="lead-text">
+        <strong>Blender</strong> es una suite integral de creación 3D gratuita y de código abierto (licencia GNU GPL). Permite abarcar todo el proceso de producción tridimensional en un solo programa: modelado poligonal, escultura digital, texturizado, iluminación, simulación física, animación y renderizado.
+      </p>
+
+      <div class="cards-4">
+        <div class="feature-box">
+          <div class="icon-circle orange">🆓</div>
+          <h3>Software Libre</h3>
+          <p>Sin licencias ni suscripciones. Disponible para Windows, macOS y Linux con soporte global.</p>
+        </div>
+        <div class="feature-box">
+          <div class="icon-circle blue">⚙️</div>
+          <h3>Todo en Uno</h3>
+          <p>Integra modelado CAD/poligonal, motores de render (Cycles y EEVEE) y edición de video.</p>
+        </div>
+        <div class="feature-box">
+          <div class="icon-circle cyan">🏗️</div>
+          <h3>Diseño e Ingeniería</h3>
+          <p>Ideal para prototipado rápido, visualización arquitectónica e impresión 3D de piezas.</p>
+        </div>
+        <div class="feature-box">
+          <div class="icon-circle green">🎮</div>
+          <h3>Cine y Videojuegos</h3>
+          <p>Utilizado en estudios independientes y producciones animadas por su flujo no destructivo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERFAZ DE BLENDER -->
+    <section id="sec-interfaz" class="section-card">
+      <div class="section-head">
+        <span class="sec-number">03</span>
+        <div>
+          <h2>Interfaz de Blender</h2>
+          <p class="sec-sub">Haz clic en cada zona del espacio de trabajo para explorar su función</p>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="blender-schematic">
+          <button type="button" class="zone-btn zone-top active" data-zone="topbar">
+            <strong>A. Barra Superior (Topbar)</strong> · Menús y Workspaces
+          </button>
+          <div class="zone-middle">
+            <button type="button" class="zone-btn zone-view" data-zone="viewport">
+              <strong>B. Vista 3D (3D Viewport)</strong>
+              <span>Área principal de construcción y visualización tridimensional</span>
+            </button>
+            <div class="zone-right">
+              <button type="button" class="zone-btn zone-out" data-zone="outliner">
+                <strong>C. Outliner</strong>
+                <span>Lista de objetos y colecciones</span>
+              </button>
+              <button type="button" class="zone-btn zone-prop" data-zone="properties">
+                <strong>D. Propiedades</strong>
+                <span>Materiales, modificadores y render</span>
+              </button>
+            </div>
+          </div>
+          <button type="button" class="zone-btn zone-bottom" data-zone="timeline">
+            <strong>E. Línea de Tiempo (Timeline)</strong> · Fotogramas y reproducción de animación
+          </button>
+        </div>
+
+        <div class="zone-detail-panel">
+          <span class="detail-tag">INSPECTOR DE INTERFAZ</span>
+          <h3 id="zoneTitle">A. Barra Superior (Topbar)</h3>
+          <p id="zoneDesc">Ubica los menús globales (File, Edit, Render, Window) y las pestañas de espacios de trabajo preconfigurados como Layout, Modeling, Sculpting, UV Editing y Shading.</p>
+          <div class="tip-callout" id="zoneShortcut">💡 Atajo útil: Presiona <code>Ctrl + Espacio</code> sobre cualquier área para maximizarla en pantalla completa.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NAVEGACIÓN 3D + 5. EJES Y COORDENADAS -->
+    <div class="two-col-grid">
+      <section id="sec-navegacion" class="section-card">
+        <div class="section-head">
+          <span class="sec-number">04</span>
+          <div>
+            <h2>Navegación 3D</h2>
+            <p class="sec-sub">Control de cámara mediante el mouse</p>
+          </div>
+        </div>
+
+        <div class="nav-cards">
+          <div class="nav-row">
+            <span class="kbd-pill">Rueda Central + Arrastrar</span>
+            <div>
+              <strong>Rotar vista (Orbitar)</strong>
+              <p>Gira la cámara alrededor del objeto seleccionado en 360°.</p>
+            </div>
+          </div>
+          <div class="nav-row">
+            <span class="kbd-pill">Shift + Rueda + Arrastrar</span>
+            <div>
+              <strong>Desplazar vista (Pan)</strong>
+              <p>Mueve el encuadre lateral o verticalmente sin cambiar el ángulo.</p>
+            </div>
+          </div>
+          <div class="nav-row">
+            <span class="kbd-pill">Girar Rueda (Scroll)</span>
+            <div>
+              <strong>Acercar y Alejar (Zoom)</strong>
+              <p>Aproxima o aleja la cámara respecto al centro de interés.</p>
+            </div>
+          </div>
+          <div class="nav-row">
+            <span class="kbd-pill">NumPad 1 · 3 · 7</span>
+            <div>
+              <strong>Vistas Ortográficas</strong>
+              <p>Cambia a vista Frontal (1), Lateral Derecha (3) y Superior (7).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-ejes" class="section-card">
+        <div class="section-head">
+          <span class="sec-number">05</span>
+          <div>
+            <h2>Ejes y Coordenadas (X, Y, Z)</h2>
+            <p class="sec-sub">Orientación espacial en el entorno 3D</p>
+          </div>
+        </div>
+
+        <svg viewBox="0 0 300 175" class="cartesian-diagram" aria-label="Diagrama cartesiano X Y Z">
+          <rect width="300" height="175" rx="12" fill="#0f172a"/>
+          <!-- Eje Z -->
+          <line x1="150" y1="145" x2="150" y2="25" stroke="#38bdf8" stroke-width="3.5"/>
+          <polygon points="150,16 143,30 157,30" fill="#38bdf8"/>
+          <text x="162" y="30" fill="#38bdf8" font-weight="700" font-size="13">+Z (Altura)</text>
+          <!-- Eje X -->
+          <line x1="45" y1="125" x2="255" y2="95" stroke="#f87171" stroke-width="3.5"/>
+          <polygon points="264,94 249,89 251,102" fill="#f87171"/>
+          <text x="215" y="83" fill="#f87171" font-weight="700" font-size="13">+X (Ancho)</text>
+          <!-- Eje Y -->
+          <line x1="95" y1="155" x2="210" y2="62" stroke="#4ade80" stroke-width="3.5"/>
+          <polygon points="217,56 203,60 211,70" fill="#4ade80"/>
+          <text x="214" y="50" fill="#4ade80" font-weight="700" font-size="13">+Y (Fondo)</text>
+          <!-- Origen -->
+          <circle cx="150" cy="110" r="6" fill="#fb923c"/>
+          <text x="82" y="103" fill="#cbd5e1" font-size="11">Origen (0, 0, 0)</text>
+        </svg>
+
+        <div class="axes-legend">
+          <span class="leg-x"><strong>X (Rojo):</strong> Izquierda / Derecha</span>
+          <span class="leg-y"><strong>Y (Verde):</strong> Adelante / Atrás</span>
+          <span class="leg-z"><strong>Z (Azul):</strong> Arriba / Abajo</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- 6. OBJETOS BÁSICOS -->
+    <section id="sec-objetos" class="section-card">
+      <div class="section-head">
+        <span class="sec-number">06</span>
+        <div>
+          <h2>Objetos Básicos (Primitivas 3D)</h2>
+          <p class="sec-sub">Figuras geométricas base disponibles mediante <code>Shift + A → Mesh</code></p>
+        </div>
+      </div>
+
+      <div class="cards-3">
+        <article class="primitive-card">
+          <div class="prim-header"><span>🧊</span><h3>Cubo (Cube)</h3></div>
+          <p>Sólido de 6 caras cuadradas, 12 aristas y 8 vértices. Punto de partida ideal para edificaciones y mobiliario.</p>
+        </article>
+        <article class="primitive-card">
+          <div class="prim-header"><span>🌐</span><h3>Esfera (UV Sphere)</h3></div>
+          <p>Superficie curva formada por anillos horizontales y segmentos meridianos. Ideal para objetos orgánicos o balones.</p>
+        </article>
+        <article class="primitive-card">
+          <div class="prim-header"><span>🛢️</span><h3>Cilindro (Cylinder)</h3></div>
+          <p>Cuerpo circular con dos tapas planas. Indispensable para columnas, ejes mecánicos, ruedas y recipientes.</p>
+        </article>
+        <article class="primitive-card">
+          <div class="prim-header"><span>🔺</span><h3>Cono (Cone)</h3></div>
+          <p>Base circular que converge hacia un vértice superior. Útil para cubiertas cónicas, embudos y señalización.</p>
+        </article>
+        <article class="primitive-card">
+          <div class="prim-header"><span>⬜</span><h3>Plano (Plane)</h3></div>
+          <p>Superficie bidimensional de 4 vértices sin espesor. Utilizado como suelo, muro o base para extruir perfiles.</p>
+        </article>
+        <article class="primitive-card">
+          <div class="prim-header"><span>🍩</span><h3>Toroide (Torus)</h3></div>
+          <p>Sólido en forma de anillo generado por revolución. Excelente para neumáticos, aros, argollas y tuberías curvas.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. TRANSFORMACIONES + 8. MODOS + 9. MALLA -->
+    <section id="sec-transformaciones" class="section-card">
+      <div class="section-head">
+        <span class="sec-number">07</span>
+        <div>
+          <h2>Transformaciones Espaciales</h2>
+          <p class="sec-sub">Las tres operaciones fundamentales para posicionar y dimensionar objetos</p>
+        </div>
+      </div>
+
+      <div class="cards-3">
+        <div class="transform-box t-move">
+          <span class="t-key">Tecla G</span>
+          <h3>Movimiento (Grab)</h3>
+          <p>Traslada el objeto por el espacio 3D. Puedes restringir el desplazamiento a un eje pulsando <code>G + X</code>, <code>G + Y</code> o <code>G + Z</code>.</p>
+        </div>
+        <div class="transform-box t-rot">
+          <span class="t-key">Tecla R</span>
+          <h3>Rotación (Rotate)</h3>
+          <p>Gira el objeto alrededor de su punto de origen. Puedes escribir valores exactos como <code>R + Z + 90</code> para girar 90°.</p>
+        </div>
+        <div class="transform-box t-scale">
+          <span class="t-key">Tecla S</span>
+          <h3>Escalado (Scale)</h3>
+          <p>Aumenta o reduce las proporciones del objeto de forma uniforme o en un solo eje (por ejemplo, <code>S + Z</code> para altura).</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="two-col-grid">
+      <section id="sec-modos" class="section-card">
+        <div class="section-head">
+          <span class="sec-number">08</span>
+          <div>
+            <h2>Modos de Trabajo</h2>
+            <p class="sec-sub">Alterna rápidamente presionando la tecla <code>Tab</code></p>
+          </div>
+        </div>
+
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Aspecto</th>
+              <th>Modo Objeto</th>
+              <th>Modo Edición</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Alcance</strong></td>
+              <td>Manipula el objeto completo como bloque.</td>
+              <td>Modifica la geometría interna de la malla.</td>
+            </tr>
+            <tr>
+              <td><strong>Herramientas</strong></td>
+              <td>Mover, rotar, escalar, duplicar y agrupar.</td>
+              <td>Extruir, biselar, subdividir y cortar bucles.</td>
+            </tr>
+            <tr>
+              <td><strong>Indicador</strong></td>
+              <td>Contorno naranja continuo exterior.</td>
+              <td>Puntos, líneas y polígonos seleccionables.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="sec-malla" class="section-card">
+        <div class="section-head">
+          <span class="sec-number">09</span>
+          <div>
+            <h2>Componentes de una Malla</h2>
+            <p class="sec-sub">Sub-elementos editables en Modo Edición (Teclas 1, 2 y 3)</p>
+          </div>
+        </div>
+
+        <div class="mesh-items">
+          <div class="mesh-pill">
+            <span class="mesh-num">1</span>
+            <div>
+              <strong>Vértice (Vertex):</strong> Punto único en el espacio con coordenadas exactas <code>(X, Y, Z)</code>.
+            </div>
+          </div>
+          <div class="mesh-pill">
+            <span class="mesh-num">2</span>
+            <div>
+              <strong>Arista (Edge):</strong> Segmento recto que une dos vértices y define los bordes del modelo.
+            </div>
+          </div>
+          <div class="mesh-pill">
+            <span class="mesh-num">3</span>
+            <div>
+              <strong>Cara (Face):</strong> Superficie plana cerrada por 3 o más aristas que recibe materiales e iluminación.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 10. ATAJOS DE TECLADO + BUSCADOR -->
+    <section id="sec-atajos" class="section-card">
+      <div class="section-head space-between">
+        <div class="head-left">
+          <span class="sec-number">10</span>
+          <div>
+            <h2>Atajos de Teclado Esenciales</h2>
+            <p class="sec-sub">Filtra comandos por tecla o descripción</p>
+          </div>
+        </div>
+        <input type="search" id="shortcutFilter" class="filter-input" placeholder="🔍 Filtrar atajo (ej. extruir, Tab, Ctrl)...">
+      </div>
+
+      <div class="table-scroll">
+        <table class="clean-table" id="shortcutsTable">
+          <thead>
+            <tr>
+              <th>Combinación</th>
+              <th>Herramienta</th>
+              <th>Modo</th>
+              <th>Descripción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>G</code></td><td>Grab (Mover)</td><td>Objeto / Edición</td><td>Desplaza la selección libremente o sobre un eje.</td></tr>
+            <tr><td><code>R</code></td><td>Rotate (Rotar)</td><td>Objeto / Edición</td><td>Rota la selección según el ángulo indicado.</td></tr>
+            <tr><td><code>S</code></td><td>Scale (Escalar)</td><td>Objeto / Edición</td><td>Redimensiona el tamaño del objeto o malla.</td></tr>
+            <tr><td><code>Tab</code></td><td>Toggle Edit Mode</td><td>Ambos</td><td>Alterna entre Modo Objeto y Modo Edición.</td></tr>
+            <tr><td><code>Shift + A</code></td><td>Add Menu</td><td>Ambos</td><td>Inserta primitivas 3D, luces, cámaras o curvas.</td></tr>
+            <tr><td><code>E</code></td><td>Extrude</td><td>Edición</td><td>Proyecta caras o aristas para crear nuevo volumen.</td></tr>
+            <tr><td><code>I</code></td><td>Inset Faces</td><td>Edición</td><td>Crea una cara interior paralela al borde seleccionado.</td></tr>
+            <tr><td><code>Ctrl + R</code></td><td>Loop Cut</td><td>Edición</td><td>Inserta divisiones continuas alrededor de una malla.</td></tr>
+            <tr><td><code>Ctrl + B</code></td><td>Bevel (Biselar)</td><td>Edición</td><td>Redondea o achaflana aristas seleccionadas.</td></tr>
+            <tr><td><code>Shift + D</code></td><td>Duplicate</td><td>Ambos</td><td>Duplica el elemento seleccionado en la escena.</td></tr>
+            <tr><td><code>X</code></td><td>Delete</td><td>Ambos</td><td>Elimina objetos, vértices, aristas o caras.</td></tr>
+            <tr><td><code>Z</code></td><td>Shading Menu</td><td>Ambos</td><td>Cambia entre vista Wireframe, Solid, Material y Rendered.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 11. PRIMER MODELADO 3D (TUTORIAL PASO A PASO) -->
+    <section id="sec-tutorial" class="section-card">
+      <div class="section-head">
+        <span class="sec-number">11</span>
+        <div>
+          <h2>Primer Modelado 3D: Taza Técnica Low-Poly</h2>
+          <p class="sec-sub">Tutorial guiado paso a paso (coloca aquí tus capturas de pantalla propias de Blender)</p>
+        </div>
+      </div>
+
+      <div class="tutorial-grid">
+        <div class="tut-step">
+          <div class="tut-badge">Paso 1</div>
+          <h3>Base cilíndrica</h3>
+          <p>Elimina el cubo inicial con <code>X</code> y añade un cilindro mediante <code>Shift + A → Mesh → Cylinder</code> (16 vértices).</p>
+          <svg viewBox="0 0 240 130" style="width:100%; background:#0f172a; border-radius:10px;">
+  <ellipse cx="120" cy="34" rx="46" ry="14" fill="#334155" stroke="#fb923c" stroke-width="2"/>
+  <path d="M74 34 L74 96 A46 14 0 0 0 166 96 L166 34 Z" fill="#1e293b" stroke="#fb923c" stroke-width="2"/>
+  <text x="120" y="122" fill="#cbd5e1" font-size="11" text-anchor="middle" font-family="sans-serif">Paso 1: Cilindro base (16 vértices)</text>
+</svg>
+        </div>
+
+        <div class="tut-step">
+          <div class="tut-badge">Paso 2</div>
+          <h3>Vaciar el interior</h3>
+          <p>Pulsa <code>Tab</code> (Modo Edición), selecciona la cara superior (<code>3</code>), aplica <code>I</code> (Inset) y luego extruye hacia abajo con <code>E + Z</code>.</p>
+          <svg viewBox="0 0 240 130" style="width:100%; background:#0f172a; border-radius:10px;">
+  <ellipse cx="120" cy="34" rx="46" ry="14" fill="#334155" stroke="#fb923c" stroke-width="2"/>
+  <ellipse cx="120" cy="34" rx="34" ry="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M74 34 L74 96 A46 14 0 0 0 166 96 L166 34" fill="none" stroke="#fb923c" stroke-width="2"/>
+  <line x1="120" y1="34" x2="120" y2="74" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3,2"/>
+  <polygon points="120,79 116,71 124,71" fill="#38bdf8"/>
+  <text x="120" y="122" fill="#cbd5e1" font-size="11" text-anchor="middle" font-family="sans-serif">Paso 2: Inset (I) y extrusión hacia abajo</text>
+</svg>
+        </div>
+
+        <div class="tut-step">
+          <div class="tut-badge">Paso 3</div>
+          <h3>Cortes para el asa</h3>
+          <p>Usa <code>Ctrl + R</code> y gira la rueda del mouse para añadir 2 cortes horizontales (Loop Cuts) en el lateral de la taza.</p>
+          <svg viewBox="0 0 240 130" style="width:100%; background:#0f172a; border-radius:10px;">
+  <ellipse cx="120" cy="34" rx="46" ry="14" fill="#1e293b" stroke="#fb923c" stroke-width="2"/>
+  <path d="M74 34 L74 96 A46 14 0 0 0 166 96 L166 34" fill="#1e293b" stroke="#fb923c" stroke-width="2"/>
+  <path d="M74 54 A46 14 0 0 0 166 54" fill="none" stroke="#facc15" stroke-width="2.5"/>
+  <path d="M74 78 A46 14 0 0 0 166 78" fill="none" stroke="#facc15" stroke-width="2.5"/>
+  <text x="120" y="122" fill="#cbd5e1" font-size="11" text-anchor="middle" font-family="sans-serif">Paso 3: Cortes horizontales (Ctrl + R)</text>
+</svg>
+        </div>
+
+        <div class="tut-step">
+          <div class="tut-badge">Paso 4</div>
+          <h3>Construir el asa</h3>
+          <p>Selecciona las dos caras laterales donde irá el asa, extruye con <code>E</code> hacia afuera y únelas con <code>Clic Derecho → Bridge Edge Loops</code>.</p>
+          <svg viewBox="0 0 240 130" style="width:100%; background:#0f172a; border-radius:10px;">
+  <ellipse cx="110" cy="34" rx="42" ry="13" fill="#1e293b" stroke="#fb923c" stroke-width="2"/>
+  <path d="M68 34 L68 96 A42 13 0 0 0 152 96 L152 34" fill="#1e293b" stroke="#fb923c" stroke-width="2"/>
+  <path d="M150 52 C188 52, 188 82, 150 82" fill="none" stroke="#fb923c" stroke-width="9" stroke-linecap="round"/>
+  <path d="M150 52 C188 52, 188 82, 150 82" fill="none" stroke="#fed7aa" stroke-width="2" stroke-linecap="round"/>
+  <text x="120" y="122" fill="#cbd5e1" font-size="11" text-anchor="middle" font-family="sans-serif">Paso 4: Extrusión y conexión del asa</text>
+</svg>
+        </div>
+
+        <div class="tut-step">
+          <div class="tut-badge">Paso 5</div>
+          <h3>Suavizado y Render</h3>
+          <p>Regresa a Modo Objeto (<code>Tab</code>), agrega el modificador <strong>Subdivision Surface</strong>, aplica <code>Shade Smooth</code> y renderiza con <code>F12</code>.</p>
+          <svg viewBox="0 0 240 130" style="width:100%; background:#0f172a; border-radius:10px;">
+  <defs>
+    <linearGradient id="cupGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c2410c"/>
+      <stop offset="50%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </linearGradient>
+  </defs>
+  <path d="M68 36 L68 94 A42 13 0 0 0 152 94 L152 36 Z" fill="url(#cupGrad)"/>
+  <ellipse cx="110" cy="36" rx="42" ry="13" fill="#fdba74" stroke="#ea580c" stroke-width="1.5"/>
+  <ellipse cx="110" cy="36" rx="31" ry="9" fill="#431407"/>
+  <path d="M150 52 C188 52, 188 82, 150 82" fill="none" stroke="#ea580c" stroke-width="9" stroke-linecap="round"/>
+  <text x="120" y="122" fill="#cbd5e1" font-size="11" text-anchor="middle" font-family="sans-serif">Paso 5: Subdivision Surface + Shade Smooth</text>
+</svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. ACTIVIDAD INTERACTIVA DE APRENDIZAJE -->
+    <section id="sec-actividad" class="section-card highlight-section">
+      <div class="section-head">
+        <span class="sec-number">12</span>
+        <div>
+          <h2>Actividad Interactiva: Laboratorio de Transformaciones y Ejes 3D</h2>
+          <p class="sec-sub">Manipula la figura en el espacio cartesiano y completa los 3 desafíos prácticos</p>
+        </div>
+      </div>
+
+      <p class="instructions-box">
+        <strong>Instrucciones:</strong> Selecciona una primitiva geométrica, modifica su traslación en los ejes <strong>X, Y, Z</strong>, aplica rotación y escala, o cambia a modo alambre para cumplir los retos de la derecha.
+      </p>
+
+      <div class="lab-container">
+        <!-- Controles -->
+        <div class="lab-controls">
+          <div class="control-group">
+            <label><strong>Primitiva 3D (Shift + A):</strong></label>
+            <div class="prim-buttons">
+              <button type="button" class="prim-btn active" data-prim="cube">🧊 Cubo</button>
+              <button type="button" class="prim-btn" data-prim="cone">🔺 Cono</button>
+              <button type="button" class="prim-btn" data-prim="cylinder">🛢️ Cilindro</button>
+              <button type="button" class="prim-btn" data-prim="torus">🍩 Toroide</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="range-label"><span>Traslación X (Rojo):</span> <strong id="lblX">0</strong></div>
+            <input type="range" id="rangeX" min="-110" max="110" value="0">
+
+            <div class="range-label"><span>Traslación Y (Verde):</span> <strong id="lblY">0</strong></div>
+            <input type="range" id="rangeY" min="-70" max="70" value="0">
+
+            <div class="range-label"><span>Traslación Z / Altura (Azul):</span> <strong id="lblZ">0</strong></div>
+            <input type="range" id="rangeZ" min="-85" max="85" value="0">
+          </div>
+
+          <div class="control-group">
+            <div class="range-label"><span>Rotación (Tecla R):</span> <strong id="lblR">0°</strong></div>
+            <input type="range" id="rangeR" min="-180" max="180" value="0">
+
+            <div class="range-label"><span>Escala (Tecla S):</span> <strong id="lblS">1.0x</strong></div>
+            <input type="range" id="rangeS" min="0.5" max="1.8" step="0.1" value="1.0">
+          </div>
+
+          <div class="lab-btn-row">
+            <button type="button" id="wireframeBtn" class="btn btn-outline">🔲 Modo Alambre (Z)</button>
+            <button type="button" id="resetLabBtn" class="btn btn-primary">↺ Reiniciar</button>
+          </div>
+        </div>
+
+        <!-- Visor y Retos -->
+        <div class="lab-display">
+          <div class="hud-bar">
+            <span>Vista Ortográfica 3D</span>
+            <span id="liveReadout">X: 0 | Y: 0 | Z: 0 | Rot: 0° | Esc: 1.0x</span>
+          </div>
+
+          <div class="canvas-box">
+            <div class="grid-bg"></div>
+            <div class="x-guide"></div>
+            <div class="z-guide"></div>
+            <div id="meshPreview" class="mesh-obj prim-cube">
+              <span id="meshTag">CUBO</span>
+            </div>
+          </div>
+
+          <div class="missions-panel">
+            <div class="missions-top">
+              <strong>🎯 Desafíos de Práctica</strong>
+              <span class="mission-counter" id="missionCount">0 / 3 completados</span>
+            </div>
+            <ul class="missions-list">
+              <li id="m1">⬜ <strong>Desafío 1:</strong> Eleva la figura en el <strong>Eje Z</strong> a más de <code>+50</code>.</li>
+              <li id="m2">⬜ <strong>Desafío 2:</strong> Elige el <strong>Toroide</strong> y rótalo al menos <code>45°</code>.</li>
+              <li id="m3">⬜ <strong>Desafío 3:</strong> Escala la figura a <code>1.5x</code> o más y activa <strong>Modo Alambre</strong>.</li>
+            </ul>
+            <p id="labStatus" class="lab-feedback">Ajusta los deslizadores para transformar el objeto en tiempo real.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. EVALUACIÓN INTERACTIVA DE CONOCIMIENTOS -->
+    <section id="sec-evaluacion" class="section-card">
+      <div class="section-head space-between">
+        <div class="head-left">
+          <span class="sec-number">13</span>
+          <div>
+            <h2>Evaluación de Conocimientos</h2>
+            <p class="sec-sub">10 preguntas · Calificación automática sobre 10 puntos con retroalimentación</p>
+          </div>
+        </div>
+        <span class="tag-badge">Puntaje máximo: 10 pts</span>
+      </div>
+
+      <form id="examForm" novalidate>
+        <div id="questionsWrapper" class="questions-stack"></div>
+
+        <div id="examWarning" class="alert-error" hidden></div>
+
+        <div class="exam-actions">
+          <button type="submit" class="btn btn-primary">✅ Finalizar y Calificar Evaluación</button>
+          <button type="button" id="resetExamBtn" class="btn btn-outline">↺ Reiniciar Evaluación</button>
+        </div>
+      </form>
+
+      <div id="examResult" class="score-summary" hidden>
+        <div class="grade-badge">
+          <span id="gradeValue">0</span>
+          <small>/ 10 pts</small>
+        </div>
+        <div class="grade-info">
+          <h3 id="gradeTitle"></h3>
+          <p id="gradeSubtitle"></p>
+          <div id="gradeErrors"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. CRÉDITOS Y REFERENCIAS -->
+    <section id="sec-creditos" class="section-card">
+      <div class="section-head">
+        <span class="sec-number">14</span>
+        <div>
+          <h2>Créditos y Referencias</h2>
+          <p class="sec-sub">Información del autor y bibliografía técnica utilizada</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div>
+          <h3>Autor del Proyecto</h3>
+          <p><strong>Estudiante:</strong> Mateo Barco</p>
+          <p><strong>Curso:</strong> Tercero de Bachillerato · Dibujo Técnico</p>
+          <p><strong>Desarrollo:</strong> HTML5, CSS3, JavaScript y publicación en GitHub Pages.</p>
+        </div>
+        <div>
+          <h3>Referencias Bibliográficas</h3>
+          <ul class="biblio-list">
+            <li>Blender Foundation. (2026). <em>Blender 4.x Reference Manual</em>. https://docs.blender.org/</li>
+            <li>Blender Studio. <em>Blender Fundamentals: Interface, Navigation &amp; Mesh Modeling</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Blender Academy 3D · Proyecto Educativo de Dibujo Técnico · Alojado en GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
